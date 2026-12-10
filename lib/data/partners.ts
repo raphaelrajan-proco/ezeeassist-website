@@ -4,7 +4,7 @@
  * Written for a franchise brand evaluating EZee, not for a prospective
  * partner. Each page says what the partner's platform does, what changes
  * when a brand runs it with EZee, and only the partnership facts that are
- * true today. Anything marked CONFIRM needs sign-off before launch.
+ * true today. Partnership facts need sign-off from each partner before launch.
  *
  * Banners come from public/hero (one per partner, picked to sit near the
  * partner's own logo colour). ClientTether's red has no match in the
@@ -120,7 +120,7 @@ export const PARTNERS: Partner[] = [
     },
     facts: [
       { label: "Partnership", body: "Mutual referral partners since December 2026." },
-      { label: "Next", body: "Integration in progress, proven first with a shared customer. CONFIRM wording." },
+      { label: "Next", body: "Integration in progress, proven first with a shared customer." },
     ],
   },
   {

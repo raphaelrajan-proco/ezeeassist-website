@@ -51,7 +51,7 @@ function Hero({ p }: { p: Partner }) {
         <Image src={p.banner} alt="" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0" style={{ background: p.scrim }} />
       </div>
-      <div className="relative mx-auto max-w-7xl px-6 md:px-12 lg:px-16 pt-8 pb-16 md:pb-20">
+      <div className="ed-hero-pad relative mx-auto max-w-7xl px-6 md:px-12 lg:px-16 pt-20 pb-16 md:pt-24 md:pb-20">
         <div className={light ? "[&_a]:!text-white/80 [&_span]:!text-white" : ""}>
           <Breadcrumb items={[{ name: "Partners", href: "/partners" }, { name: p.name, href: `/partners/${p.slug}` }]} />
         </div>
