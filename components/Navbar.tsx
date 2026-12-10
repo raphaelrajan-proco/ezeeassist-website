@@ -124,6 +124,7 @@ const industriesGroups: NavGroup[] = [
    instead of shipping a 404. */
 const resourcesItems: NavItem[] = [
   { label: "Case Studies",   href: "/case-studies",       desc: "What brands changed, and what it returned." },
+  { label: "Partners",       href: "/partners",           desc: "The platforms our brands already run, working with EZee." },
   { label: "Blog",           href: "/blog",               desc: "Franchise operations insights and product news.", hidden: true },
   { label: "Pricing",        href: "/speak-to-an-expert", desc: "Talk through plans with the team.", hidden: true },
   { label: "ROI Calculator", href: "/roi-calculator",     desc: "See what your network could recover.", hidden: true },
