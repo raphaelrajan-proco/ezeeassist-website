@@ -46,6 +46,10 @@ function Hero({ p }: { p: Partner }) {
   const secondaryBtn: CSSProperties = light
     ? { backgroundColor: "transparent", color: "#FFFFFF", border: "1px solid rgba(255,255,255,0.85)" }
     : { backgroundColor: "transparent", color: "#0A0A0A", border: "1px solid rgba(10,10,10,0.75)" };
+  /* Two-tone headline: the partner's line stays in the banner foreground, the
+     EZee Assist line takes the accent. #9FE0F8 is the only accent that holds
+     on a photographic band (DESIGN.md §4.4); on a light banner it is #0077A8. */
+  const line2 = p.twoToneHeadline ? (light ? "#9FE0F8" : "#0077A8") : fg;
   return (
     <section className="relative w-full overflow-hidden" style={{ backgroundColor: p.bannerBase }}>
       <div className="absolute inset-0" aria-hidden="true">
@@ -69,7 +73,7 @@ function Hero({ p }: { p: Partner }) {
           style={{ color: fg, fontFamily: JAKARTA, fontWeight: 700, fontSize: "clamp(2.25rem, 1rem + 4.2vw, 4.25rem)", textWrap: "balance" }}
         >
           <span className="block">{p.headline[0]}</span>
-          <span className="block">{p.headline[1]}</span>
+          <span className="block" style={{ color: line2 }}>{p.headline[1]}</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed" style={{ color: body }}>{p.sub}</p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -119,6 +123,31 @@ function TwoColumns({ p }: { p: Partner }) {
         </div>
       </div>
     </Band>
+  );
+}
+
+/**
+ * Card label such as "02 · EZee Assist" or "03 · Back in Cozee". The number
+ * stays muted; the brand name inside the label carries a hazy underline in
+ * that brand's colour, EZee blue for EZee Assist and the partner accent for
+ * the partner, so the hand-off between the two reads at a glance.
+ */
+function CardLabel({ label, partner, accent }: { label: string; partner: string; accent: string }) {
+  const brand = /EZee Assist/i.test(label) ? "EZee Assist" : partner;
+  const at = label.toLowerCase().indexOf(brand.toLowerCase());
+  const mark = { "--mk": brand === "EZee Assist" ? "#00AEEF" : accent } as CSSProperties;
+  return (
+    <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", fontWeight: 600 }} className="ed-fg-muted uppercase">
+      {at < 0 ? (
+        label
+      ) : (
+        <>
+          {label.slice(0, at)}
+          <span className="partner-mark" style={mark}>{label.slice(at, at + brand.length)}</span>
+          {label.slice(at + brand.length)}
+        </>
+      )}
+    </span>
   );
 }
 
@@ -179,9 +208,7 @@ function Practice({ p }: { p: Partner }) {
               <Reveal key={it.title} delay={i * 0.08}>
                 <div className="ed-bg flex h-full flex-col gap-3 rounded-[14px] p-6" style={{ border: "1px solid var(--ed-border)" }}>
                   {it.label ? (
-                    <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", fontWeight: 600 }} className="ed-fg-muted uppercase">
-                      {it.label}
-                    </span>
+                    <CardLabel label={it.label} partner={p.name} accent={accent} />
                   ) : (
                     <span aria-hidden="true" className="block h-1.5 w-10 rounded-full" style={{ backgroundColor: accent }} />
                   )}

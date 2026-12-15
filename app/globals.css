@@ -2572,3 +2572,29 @@ input[type="range"]::-moz-range-thumb {
 .partner-accent-chip { background-color: color-mix(in srgb, var(--pa) 10%, transparent); }
 .dark .partner-accent-text { color: color-mix(in srgb, var(--pa) 50%, #ffffff); }
 .dark .partner-accent-chip { background-color: color-mix(in srgb, var(--pa) 24%, transparent); }
+
+/* Hazy underline under a brand name in an example card label. --mk is the
+   brand colour, set inline. The stroke sits behind the glyphs, slightly
+   blurred, like a soft marker pass rather than a rule. */
+.partner-mark {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.partner-mark::after {
+  content: "";
+  position: absolute;
+  left: -0.2em;
+  right: -0.2em;
+  bottom: -0.18em;
+  height: 0.62em;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--mk) 58%, transparent);
+  filter: blur(1px);
+  z-index: -1;
+}
+/* Dark surfaces: lift the brand colour toward white first, as the accent
+   text does, or a mid-tone teal disappears into the card. */
+.dark .partner-mark::after {
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--mk) 55%, #ffffff) 70%, transparent);
+}

@@ -42,6 +42,9 @@ export interface Partner {
   metaTitle: string;
   metaDescription: string;
   headline: [string, string];
+  /** Set when the second headline line names EZee Assist against the partner:
+   *  that line takes the on-banner accent so the two read as two parties. */
+  twoToneHeadline?: boolean;
   sub: string;
   whatTheyDo: string;
   withEzee: string;
@@ -263,6 +266,7 @@ export const PARTNERS: Partner[] = [
       "Your team's work in Cozee.",
       "Acted on with full context by EZee Assist."
     ],
+    "twoToneHeadline": true,
     "sub": "EZee Assist works with Cozee, where a franchise brand's team talks, meets and plans. EZee Assist brings that together with the context from the rest of your stack and gets the work done at every location, with the status back in Cozee.",
     "whatTheyDo": "Cozee is home for a franchise brand's internal work: chats, meetings and transcripts, projects and tasks, and the knowledge base.",
     "withEzee": "EZee Assist combines what's in Cozee with the context it holds across your other systems: playbooks, CRM, POS and financials. A meeting action item gets carried out where it belongs, with approvals where HQ wants them, and the status is posted back where the team works.",
