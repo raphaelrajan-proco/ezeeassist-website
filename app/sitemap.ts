@@ -60,6 +60,11 @@ const routes: Route[] = [
   { url: "/case-studies/wsi",                               priority: 0.80, changeFrequency: "monthly" },
   { url: "/case-studies/dekalash",                          priority: 0.80, changeFrequency: "monthly" },
   { url: "/case-studies/divadance",                         priority: 0.80, changeFrequency: "monthly" },
+  { url: "/partners",                                     priority: 0.75, changeFrequency: "monthly" },
+  { url: "/partners/clienttether",                        priority: 0.70, changeFrequency: "monthly" },
+  { url: "/partners/qvinci",                              priority: 0.70, changeFrequency: "monthly" },
+  { url: "/partners/cozee",                               priority: 0.70, changeFrequency: "monthly" },
+  { url: "/partners/bookkeeping-express",                 priority: 0.70, changeFrequency: "monthly" },
 
   // ── Tier 2: High-intent conversion pages ─────────────────
   { url: "/speak-to-an-expert",                             priority: 0.90, changeFrequency: "monthly" },
