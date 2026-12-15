@@ -5,9 +5,8 @@
  * partner. Each page says what the partner's platform does, what EZee Assist
  * adds, one worked example, what the brand gets, and three common questions.
  *
- * Integration status lives in each page's first common question. Keep it
- * true to where the integration actually stands, and get each partner's
- * sign-off on their page.
+ * Each page's first common question describes the integration (native MCP).
+ * Get each partner's sign-off on their page.
  *
  * Partner logos are used exactly as supplied. Never recolour or redraw a
  * partner's mark. They sit on a white tile because some files have an opaque
@@ -131,7 +130,7 @@ export const PARTNERS: Partner[] = [
       "items": [
         {
           "q": "Does EZee Assist integrate with ClientTether?",
-          "a": "ClientTether and EZee Assist announced their partnership in October 2026, and our teams are working on the integration now. EZee Assist reads the pipeline across your locations so you can act on the deals that stall."
+          "a": "Yes. EZee Assist and ClientTether connect through a native MCP integration. Leads, pipeline and activity move across both platforms, inside ClientTether and inside EZee Assist, to power answers, actions, workflows, reporting and more."
         },
         {
           "q": "Is this for franchise development or local sales?",
@@ -226,7 +225,7 @@ export const PARTNERS: Partner[] = [
       "items": [
         {
           "q": "Does EZee Assist integrate with Qvinci?",
-          "a": "Qvinci and EZee Assist have been referral partners since December 2026. The integration is in progress, and we're proving it first with a shared customer."
+          "a": "Yes. EZee Assist and Qvinci connect through a native MCP integration. Financials, benchmarks and scorecards move across both platforms, inside Qvinci and inside EZee Assist, to power answers, actions, workflows, reporting and more."
         },
         {
           "q": "Do we need to change our accounting setup?",
@@ -311,7 +310,7 @@ export const PARTNERS: Partner[] = [
       "items": [
         {
           "q": "Does EZee Assist integrate with Cozee?",
-          "a": "Yes. Our teams are building the connection now. EZee Assist reads what your team keeps in Cozee (meetings, chats, projects and the knowledge base), carries the work out in your other systems, and posts the status back."
+          "a": "Yes. EZee Assist and Cozee connect through a native MCP integration. Context, work and actions move across both platforms, inside Cozee and inside EZee Assist, to power answers, actions, workflows, reporting and more."
         },
         {
           "q": "Do we need to replace anything?",
@@ -396,7 +395,7 @@ export const PARTNERS: Partner[] = [
       "items": [
         {
           "q": "Does EZee Assist integrate with BookKeeping Express?",
-          "a": "We're partners, and the integration starts read-only on FinalyzeIQ. EZee Assist reads the monthly package and doesn't change the books."
+          "a": "Yes. EZee Assist and BookKeeping Express connect through a native MCP integration. Monthly closes and FinalyzeIQ insights move across both platforms, inside BookKeeping Express and inside EZee Assist, to power answers, actions, workflows, reporting and more."
         },
         {
           "q": "What does the brand see?",

@@ -250,10 +250,10 @@ Off-the-shelf chatbot tools require significant configuration and don't understa
 
 EZee Assist partners with platforms franchise brands already run. Brands keep their tools, and EZee Assist turns what is in them into follow-up, coaching and work that gets done at every location. The brand sets the rules for each workflow, including what runs automatically and what waits for approval. Overview: https://www.ezeeassist.com/partners
 
-- **ClientTether (franchise CRM and sales automation):** ClientTether responds to every lead fast. EZee Assist follows up the deals that go quiet and shows coaches which locations need help closing. Partnership announced October 2026; integration in progress. https://www.ezeeassist.com/partners/clienttether
-- **Qvinci (franchise financial performance):** Qvinci benchmarks every location's financials. EZee Assist turns the outliers into the next coaching call and a plain-language summary for the owner. Referral partners since December 2026; integration in progress. https://www.ezeeassist.com/partners/qvinci
-- **Cozee (internal comms and operations):** Cozee holds a franchise brand's meetings, chats, projects and knowledge base. EZee Assist carries out what the team decides there in the brand's other systems and posts the status back. The connection is being built now. https://www.ezeeassist.com/partners/cozee
-- **BookKeeping Express (bookkeeping and financial reporting):** BookKeeping Express closes franchise owners' books each month and explains them in FinalyzeIQ. EZee Assist makes sure the owner and coach act on what the month showed. The integration starts read-only on FinalyzeIQ. https://www.ezeeassist.com/partners/bookkeeping-express
+- **ClientTether (franchise CRM and sales automation):** ClientTether responds to every lead fast. EZee Assist follows up the deals that go quiet and shows coaches which locations need help closing. The two connect through a native MCP integration. https://www.ezeeassist.com/partners/clienttether
+- **Qvinci (franchise financial performance):** Qvinci benchmarks every location's financials. EZee Assist turns the outliers into the next coaching call and a plain-language summary for the owner. The two connect through a native MCP integration. https://www.ezeeassist.com/partners/qvinci
+- **Cozee (internal comms and operations):** Cozee holds a franchise brand's meetings, chats, projects and knowledge base. EZee Assist carries out what the team decides there in the brand's other systems and posts the status back. The two connect through a native MCP integration. https://www.ezeeassist.com/partners/cozee
+- **BookKeeping Express (bookkeeping and financial reporting):** BookKeeping Express closes franchise owners' books each month and explains them in FinalyzeIQ. EZee Assist makes sure the owner and coach act on what the month showed. The two connect through a native MCP integration. https://www.ezeeassist.com/partners/bookkeeping-express
 
 ## Contact & Links
 
