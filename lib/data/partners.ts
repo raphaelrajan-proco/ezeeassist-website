@@ -243,7 +243,7 @@ export const PARTNERS: Partner[] = [
     "name": "Cozee",
     "category": "Internal comms and operations",
     "url": "https://cozeeai.com",
-    "cardLine": "Cozee holds what your team decides. EZee Assist carries it out in the systems your locations run, so rollouts finish on time.",
+    "cardLine": "Your team decides in Cozee. EZee Assist carries it out in the systems your locations run, so rollouts finish on time.",
     "banner": "/hero/hero-bg-teal.jpg",
     "bannerText": "light",
     "bannerBase": "#2E8F90",
@@ -258,14 +258,14 @@ export const PARTNERS: Partner[] = [
     "filmSeconds": 31,
     "filmCaption": "This illustrative example shows an ops meeting in Cozee ending with one action item: launch the spring promo at 12 locations. EZee Assist checks the marketing platform, asks four owners for budget approval, sends reminders and posts the status back to the Cozee project.",
     "metaTitle": "Cozee + EZee Assist for franchise brands",
-    "metaDescription": "EZee Assist works with Cozee, the internal workspace for franchise brands. What your team decides in Cozee gets done in your marketing, CRM and POS systems, and the status comes back.",
+    "metaDescription": "EZee Assist works with Cozee, the internal workspace for franchise brands. What your team decides in Cozee is combined with context from the rest of your stack and gets done at every location.",
     "headline": [
-      "Cozee holds the context.",
-      "EZee Assist puts it to work."
+      "Your team's work in Cozee.",
+      "Acted on with full context by EZee Assist."
     ],
-    "sub": "EZee Assist works with Cozee, where a franchise brand's chats, meetings and projects live. What your team decides there gets done in the systems your locations run, and the status comes back to Cozee.",
+    "sub": "EZee Assist works with Cozee, where a franchise brand's team talks, meets and plans. EZee Assist brings that together with the context from the rest of your stack and gets the work done at every location, with the status back in Cozee.",
     "whatTheyDo": "Cozee is home for a franchise brand's internal work: chats, meetings and transcripts, projects and tasks, and the knowledge base.",
-    "withEzee": "EZee Assist picks up that context and does the work. A meeting action item gets carried out in your marketing platform, CRM or POS, with approvals where HQ wants them. The status is posted back where the team works.",
+    "withEzee": "EZee Assist combines what's in Cozee with the context it holds across your other systems: playbooks, CRM, POS and financials. A meeting action item gets carried out where it belongs, with approvals where HQ wants them, and the status is posted back where the team works.",
     "practice": {
       "eyebrow": "One example",
       "title": "A spring promo, from the meeting to 12 locations",

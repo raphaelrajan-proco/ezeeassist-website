@@ -66,7 +66,7 @@ function Hero({ p }: { p: Partner }) {
         </p>
         <h1
           className="mt-3 max-w-4xl leading-[1.02] tracking-[-0.03em]"
-          style={{ color: fg, fontFamily: JAKARTA, fontWeight: 700, fontSize: "clamp(2.25rem, 1rem + 4.2vw, 4.25rem)" }}
+          style={{ color: fg, fontFamily: JAKARTA, fontWeight: 700, fontSize: "clamp(2.25rem, 1rem + 4.2vw, 4.25rem)", textWrap: "balance" }}
         >
           <span className="block">{p.headline[0]}</span>
           <span className="block">{p.headline[1]}</span>
