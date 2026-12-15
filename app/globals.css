@@ -2525,3 +2525,50 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .ig-strip-run { animation: none; }
 }
+
+/* ---------------------------------------------------------------
+   Partner pages (/partners and /partners/[slug]).
+   The partner heroes sit on fixed-colour banners, so the breadcrumb is set
+   in a fixed colour and does not follow the light or dark theme.
+   --------------------------------------------------------------- */
+.partner-crumbs nav,
+.partner-crumbs nav a,
+.partner-crumbs nav span {
+  font-size: 13px;
+  opacity: 1;
+}
+.partner-crumbs-light nav,
+.partner-crumbs-light nav a,
+.partner-crumbs-light nav span {
+  color: #ffffff !important;
+}
+.partner-crumbs-dark nav,
+.partner-crumbs-dark nav a,
+.partner-crumbs-dark nav span {
+  color: #0a0a0a !important;
+}
+.partner-crumbs nav a:hover {
+  text-decoration: underline;
+}
+
+/* Outcome rows: title left, one line of explanation right. */
+.partner-row {
+  display: grid;
+  gap: 8px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--ed-border);
+}
+@media (min-width: 768px) {
+  .partner-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px;
+    align-items: baseline;
+  }
+}
+
+/* Partner accent as text. --pa is set inline per partner. The accent is a
+   mid-tone picked for white, so it is lightened on dark surfaces. */
+.partner-accent-text { color: var(--pa); }
+.partner-accent-chip { background-color: color-mix(in srgb, var(--pa) 10%, transparent); }
+.dark .partner-accent-text { color: color-mix(in srgb, var(--pa) 50%, #ffffff); }
+.dark .partner-accent-chip { background-color: color-mix(in srgb, var(--pa) 24%, transparent); }

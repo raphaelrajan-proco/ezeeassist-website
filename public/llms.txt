@@ -86,6 +86,11 @@ Pricing is based on network size and usage. Flexible plans for growing brands an
 - Insights: https://www.ezeeassist.com/platform/insights
 - Workflows: https://www.ezeeassist.com/platform/workflows
 - Integrations: https://www.ezeeassist.com/platform/integrations
+- Partners: https://www.ezeeassist.com/partners
+- ClientTether + EZee Assist: https://www.ezeeassist.com/partners/clienttether
+- Qvinci + EZee Assist: https://www.ezeeassist.com/partners/qvinci
+- Cozee + EZee Assist: https://www.ezeeassist.com/partners/cozee
+- BookKeeping Express + EZee Assist: https://www.ezeeassist.com/partners/bookkeeping-express
 - For franchise brands: https://www.ezeeassist.com/industries/franchising
 - For franchisors: https://www.ezeeassist.com/industries/franchising/franchisors
 - Security: https://www.ezeeassist.com/security

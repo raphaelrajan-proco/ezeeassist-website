@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import FinalCTA from "@/components/growth/FinalCTA";
@@ -11,32 +11,26 @@ import type { Partner } from "@/lib/data/partners";
  * One partner page. The structure is shared, but each partner carries its
  * own banner, accent, film and practice layout (flow, table, cards or
  * timeline), so no two pages read the same.
+ *
+ * The hero sits on a fixed-colour banner, so everything on it (breadcrumb,
+ * logos, buttons) is set in fixed colours and must not follow the light or
+ * dark theme. Everything below the hero uses the theme tokens.
  */
 
-function PartnerMark({ p, onDark }: { p: Partner; onDark: boolean }) {
-  if (p.logo) {
-    return (
-      <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2">
-        <Image src={p.logo.src} alt={p.logo.withName ? "" : p.name} width={p.logo.w} height={p.logo.h} />
-        {p.logo.withName && (
-          <span style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 18, color: "#0A0A0A" }}>{p.name}</span>
-        )}
-      </span>
-    );
-  }
-  /* TODO: replace with the partner's logo file once supplied. */
+/** Partner mark on a white tile, sized to read at a similar size to the EZee Assist logo. */
+export function PartnerMark({ p, scale = 1 }: { p: Partner; scale?: number }) {
   return (
     <span
-      className="inline-flex items-center rounded-xl px-3.5 py-2"
-      style={{
-        fontFamily: JAKARTA,
-        fontWeight: 800,
-        fontSize: 18,
-        color: "#0A0A0A",
-        backgroundColor: onDark ? "#FFFFFF" : "rgba(255,255,255,0.85)",
-      }}
+      className="inline-flex items-center justify-center rounded-xl"
+      style={{ backgroundColor: "#FFFFFF", padding: `${Math.round(11 * scale)}px ${Math.round(16 * scale)}px` }}
     >
-      {p.name}
+      <Image
+        src={p.logo.src}
+        alt={p.name}
+        width={Math.round(p.logo.w * scale)}
+        height={Math.round(p.logo.h * scale)}
+        style={{ width: Math.round(p.logo.w * scale), height: "auto" }}
+      />
     </span>
   );
 }
@@ -45,6 +39,13 @@ function Hero({ p }: { p: Partner }) {
   const light = p.bannerText === "light";
   const fg = light ? "#FFFFFF" : "#0A0A0A";
   const body = light ? "rgba(255,255,255,0.94)" : "#1F2937";
+  /* Fixed colours so the buttons read the same in light and dark mode. */
+  const primaryBtn: CSSProperties = light
+    ? { backgroundColor: "#FFFFFF", color: "#0A0A0A", border: "1px solid #FFFFFF" }
+    : { backgroundColor: "#0A0A0A", color: "#FFFFFF", border: "1px solid #0A0A0A" };
+  const secondaryBtn: CSSProperties = light
+    ? { backgroundColor: "transparent", color: "#FFFFFF", border: "1px solid rgba(255,255,255,0.85)" }
+    : { backgroundColor: "transparent", color: "#0A0A0A", border: "1px solid rgba(10,10,10,0.75)" };
   return (
     <section className="relative w-full overflow-hidden" style={{ backgroundColor: p.bannerBase }}>
       <div className="absolute inset-0" aria-hidden="true">
@@ -52,15 +53,15 @@ function Hero({ p }: { p: Partner }) {
         <div className="absolute inset-0" style={{ background: p.scrim }} />
       </div>
       <div className="ed-hero-pad relative mx-auto max-w-7xl px-6 md:px-12 lg:px-16 pt-20 pb-16 md:pt-24 md:pb-20">
-        <div className={light ? "[&_a]:!text-white/80 [&_span]:!text-white" : ""}>
+        <div className={`partner-crumbs ${light ? "partner-crumbs-light" : "partner-crumbs-dark"}`}>
           <Breadcrumb items={[{ name: "Partners", href: "/partners" }, { name: p.name, href: `/partners/${p.slug}` }]} />
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Image src={light ? "/logo-white.svg" : "/logo-black.svg"} alt="EZee Assist" width={150} height={39} />
-          <span aria-hidden="true" style={{ color: fg, opacity: 0.6, fontSize: 26 }}>+</span>
-          <PartnerMark p={p} onDark={light} />
+          <Image src={light ? "/logo-white.svg" : "/logo-black.svg"} alt="EZee Assist" width={170} height={44} />
+          <span aria-hidden="true" style={{ color: fg, opacity: 0.7, fontSize: 28 }}>+</span>
+          <PartnerMark p={p} />
         </div>
-        <p className="mt-8 uppercase" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", fontWeight: 600, color: fg, opacity: 0.75 }}>
+        <p className="mt-8 uppercase" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", fontWeight: 600, color: fg, opacity: 0.8 }}>
           {p.category}
         </p>
         <h1
@@ -72,10 +73,10 @@ function Hero({ p }: { p: Partner }) {
         </h1>
         <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed" style={{ color: body }}>{p.sub}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/speak-to-an-expert" className={`ed-btn ${light ? "ed-btn-secondary-dark" : "ed-btn-primary"}`}>
+          <Link href="/speak-to-an-expert" className="ed-btn" style={primaryBtn}>
             Speak to an expert
           </Link>
-          <a href={p.url} target="_blank" rel="noopener noreferrer" className={`ed-btn ${light ? "ed-btn-secondary-dark" : "ed-btn-secondary"}`}>
+          <a href={p.url} target="_blank" rel="noopener noreferrer" className="ed-btn" style={secondaryBtn}>
             Visit {p.name}
           </a>
         </div>
@@ -86,17 +87,17 @@ function Hero({ p }: { p: Partner }) {
 
 function Film({ p }: { p: Partner }) {
   return (
-    <section className="w-full" style={{ background: `linear-gradient(${p.bannerBase} 0, ${p.bannerBase} 90px, var(--ed-bg) 90px)` }}>
+    <section className="ed-bg w-full" style={{ paddingTop: 56 }}>
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <div className="relative w-full overflow-hidden rounded-[20px] shadow-[0_30px_80px_rgba(4,32,54,0.28)]" style={{ aspectRatio: "16 / 9" }}>
           <iframe
             src={p.film}
-            title={`${p.name} and EZee Assist, 18-second film`}
+            title={`${p.name} and EZee Assist, ${p.filmSeconds}-second film`}
             className="absolute inset-0 h-full w-full border-0"
             loading="lazy"
           />
         </div>
-        <p className="ed-fg-muted mt-3 text-sm">{p.filmCaption}</p>
+        <p className="ed-fg-muted mt-5 leading-relaxed" style={{ fontSize: 17, maxWidth: "62rem" }}>{p.filmCaption}</p>
       </div>
     </section>
   );
@@ -123,10 +124,12 @@ function TwoColumns({ p }: { p: Partner }) {
 
 function Practice({ p }: { p: Partner }) {
   const { practice: pr, accent } = p;
+  /* --pa feeds .partner-accent-text, which lightens the accent in dark mode. */
+  const accentVar = { "--pa": accent } as CSSProperties;
   return (
     <Band alt>
       <SectionHead eyebrow={pr.eyebrow} accentEyebrow title={pr.title} />
-      <div className="mt-10">
+      <div className="mt-10" style={accentVar}>
         {pr.layout === "flow" && (
           <div className="grid gap-6 md:grid-cols-3">
             {pr.items.map((it, i) => (
@@ -159,7 +162,7 @@ function Practice({ p }: { p: Partner }) {
                     <td className="ed-fg px-5 py-4 align-top font-medium">{it.title}</td>
                     <td className="ed-fg-muted px-5 py-4 align-top">{it.body}</td>
                     <td className="px-5 py-4 align-top">
-                      <span className="whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold" style={{ color: accent, backgroundColor: `${accent}1A` }}>
+                      <span className="partner-accent-text partner-accent-chip whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold">
                         {it.who}
                       </span>
                     </td>
@@ -175,7 +178,13 @@ function Practice({ p }: { p: Partner }) {
             {pr.items.map((it, i) => (
               <Reveal key={it.title} delay={i * 0.08}>
                 <div className="ed-bg flex h-full flex-col gap-3 rounded-[14px] p-6" style={{ border: "1px solid var(--ed-border)" }}>
-                  <span aria-hidden="true" className="block h-1.5 w-10 rounded-full" style={{ backgroundColor: accent }} />
+                  {it.label ? (
+                    <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", fontWeight: 600 }} className="ed-fg-muted uppercase">
+                      {it.label}
+                    </span>
+                  ) : (
+                    <span aria-hidden="true" className="block h-1.5 w-10 rounded-full" style={{ backgroundColor: accent }} />
+                  )}
                   <h3 className="ed-fg text-xl" style={{ fontFamily: JAKARTA, fontWeight: 700 }}>{it.title}</h3>
                   <p className="ed-fg-muted leading-relaxed">{it.body}</p>
                 </div>
@@ -200,7 +209,12 @@ function Practice({ p }: { p: Partner }) {
                   <div className={`pt-1.5 ${last ? "" : "pb-7"}`}>
                     <div className="flex flex-wrap items-baseline gap-x-3">
                       <h3 className="ed-fg text-xl" style={{ fontFamily: JAKARTA, fontWeight: 700 }}>{it.title}</h3>
-                      <span className="text-sm font-semibold" style={{ color: ezee ? "var(--ed-accent-text)" : accent }}>{it.who}</span>
+                      <span
+                        className={`text-sm font-semibold ${ezee ? "" : "partner-accent-text"}`}
+                        style={ezee ? { color: "var(--ed-accent-text)" } : undefined}
+                      >
+                        {it.who}
+                      </span>
                     </div>
                     <p className="ed-fg-muted mt-1 leading-relaxed">{it.body}</p>
                   </div>
@@ -214,22 +228,40 @@ function Practice({ p }: { p: Partner }) {
   );
 }
 
-function Facts({ p }: { p: Partner }) {
+function Outcomes({ p }: { p: Partner }) {
   return (
     <Band>
-      <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-        <dl className="grid flex-1 gap-6 sm:grid-cols-2">
-          {p.facts.map((f) => (
-            <div key={f.label} className="pt-4" style={{ borderTop: `2px solid ${p.accent}` }}>
-              <dt><Eyebrow>{f.label}</Eyebrow></dt>
-              <dd className="ed-fg mt-2 leading-relaxed">{f.body}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link href="/partners" className="ed-fg inline-flex items-center gap-2 font-semibold md:pt-4">
-          All partners <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+      <SectionHead eyebrow="What your brand gets" accentEyebrow title={p.outcomes.title} />
+      <div className="mt-10" style={{ borderTop: `3px solid ${p.accent}` }}>
+        {p.outcomes.items.map((it) => (
+          <div key={it.title} className="partner-row">
+            <h3 className="ed-fg text-xl" style={{ fontFamily: JAKARTA, fontWeight: 700 }}>{it.title}</h3>
+            <p className="ed-fg-muted text-lg leading-relaxed">{it.body}</p>
+          </div>
+        ))}
       </div>
+    </Band>
+  );
+}
+
+function Questions({ p }: { p: Partner }) {
+  return (
+    <Band alt>
+      <SectionHead eyebrow="Common questions" accentEyebrow title={p.faq.title} />
+      <div className="mt-10 grid gap-6 md:grid-cols-3">
+        {p.faq.items.map((it) => (
+          <div key={it.q} className="flex h-full flex-col gap-3 pt-5" style={{ borderTop: "1px solid var(--ed-border)" }}>
+            <h3 className="ed-fg text-lg font-semibold">{it.q}</h3>
+            <p className="ed-fg-muted leading-relaxed">{it.a}</p>
+          </div>
+        ))}
+      </div>
+      <p className="ed-fg-muted mt-10 text-sm">
+        <Link href="/partners" className="font-semibold" style={{ color: "var(--ed-accent-text)" }}>All partners</Link>
+        {" · "}
+        <Link href="/platform/integrations" className="font-semibold" style={{ color: "var(--ed-accent-text)" }}>All integrations</Link>
+        {" · Updated December 2026"}
+      </p>
     </Band>
   );
 }
@@ -241,7 +273,8 @@ export default function PartnerPage({ p }: { p: Partner }) {
       <Film p={p} />
       <TwoColumns p={p} />
       <Practice p={p} />
-      <Facts p={p} />
+      <Outcomes p={p} />
+      <Questions p={p} />
       <FinalCTA />
     </>
   );

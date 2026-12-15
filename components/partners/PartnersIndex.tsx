@@ -5,11 +5,12 @@ import { ArrowRight } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import FinalCTA from "@/components/growth/FinalCTA";
 import { Band, JAKARTA, MONO, Reveal, SectionHead } from "@/components/platform/shared";
+import { PartnerMark } from "@/components/partners/PartnerPage";
 import { PARTNERS } from "@/lib/data/partners";
 
 /**
  * /partners. Lives under Resources for now. Written for a brand deciding
- * whether EZee fits the stack it already runs, not for prospective
+ * whether EZee Assist fits the stack it already runs, not for prospective
  * partners: no program language, only what each partnership changes.
  */
 
@@ -21,7 +22,7 @@ function Hero() {
         <div className="absolute inset-0" style={{ backgroundColor: "rgba(4,32,54,0.34)" }} />
       </div>
       <div className="ed-hero-pad relative mx-auto max-w-7xl px-6 md:px-12 lg:px-16 pt-20 pb-20 md:pt-24 md:pb-24">
-        <div className="[&_a]:!text-white/80 [&_span]:!text-white">
+        <div className="partner-crumbs partner-crumbs-light">
           <Breadcrumb items={[{ name: "Partners", href: "/partners" }]} />
         </div>
         <p className="mt-12 uppercase" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", fontWeight: 600, color: "#9FE0F8" }}>
@@ -34,8 +35,9 @@ function Hero() {
           Built to work with the platforms your brand already runs.
         </h1>
         <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed" style={{ color: "rgba(245,237,224,0.92)" }}>
-          For the platforms franchise brands rely on most, we build more than a connection. Your teams keep the tools they
-          know, and what&rsquo;s in them reaches every coach and owner through EZee Assist.
+          EZee Assist partners with the platforms franchise brands rely on most. Your teams keep the tools they know.
+          EZee Assist takes what&rsquo;s in them and turns it into follow-up, coaching and work that gets done at every
+          location.
         </p>
       </div>
     </section>
@@ -54,13 +56,10 @@ function PartnerGrid() {
               className="group flex h-full flex-col overflow-hidden rounded-[16px] transition-shadow hover:shadow-[0_18px_40px_rgba(11,18,32,0.12)]"
               style={{ border: "1px solid var(--ed-border)", backgroundColor: "var(--ed-card)" }}
             >
-              <div className="relative h-28 w-full">
+              <div className="relative h-28 w-full" style={{ backgroundColor: p.bannerBase }}>
                 <Image src={p.banner} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-                <span
-                  className="absolute left-5 bottom-4 rounded-lg px-3 py-1.5"
-                  style={{ backgroundColor: "#FFFFFF", fontFamily: JAKARTA, fontWeight: 800, fontSize: 16, color: "#0A0A0A" }}
-                >
-                  {p.name}
+                <span className="absolute left-5 bottom-4 inline-flex">
+                  <PartnerMark p={p} scale={0.72} />
                 </span>
               </div>
               <div className="flex flex-1 flex-col gap-3 p-6">
@@ -77,7 +76,7 @@ function PartnerGrid() {
         ))}
       </div>
       <p className="ed-fg-muted mt-10 text-base">
-        Running something else? EZee connects to 250+ systems at the source.{" "}
+        Running something else? EZee Assist connects to 250+ systems at the source.{" "}
         <Link href="/platform/integrations" className="font-semibold" style={{ color: "var(--ed-accent-text)" }}>
           See integrations
         </Link>
