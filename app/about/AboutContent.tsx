@@ -5,6 +5,7 @@ import { Link2, Heart, Lightbulb, KeyRound, MessageSquare, Zap, ArrowRight } fro
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import { teamMembers } from "@/lib/data/team";
+import { CAREERS_ENABLED } from "@/lib/flags";
 
 const values = [
   { icon: Heart,         text: "We are honest and compassionate with all stakeholders" },
@@ -96,6 +97,12 @@ export default function AboutContent() {
           </div>
 
           {/* "We're hiring" card */}
+          {/* The WHOLE card goes, not just its button. Dropping only the
+              link would leave "We're hiring / Join a high-growth team"
+              sitting on the page with nothing to click, which reads worse
+              than no card at all and still tells a crawler there are open
+              roles. */}
+          {CAREERS_ENABLED && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,6 +124,7 @@ export default function AboutContent() {
               </Button>
             </Link>
           </motion.div>
+          )}
         </div>
       </section>
 
