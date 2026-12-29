@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Button from "@/components/ui/Button";
 import ThemeToggle from "@/components/ThemeToggle";
+import { CAREERS_ENABLED } from "@/lib/flags";
 
 /* ─── Nav data ─────────────────────────────────────────────
    Five top-level items, hard maximum, plus the CTA.
@@ -137,7 +138,11 @@ const resourcesItems: NavItem[] = [
 const WHY_EZEE = { label: "Why EZee?", href: "/why-ezeeassist" };
 
 const companyItems: NavItem[] = [
-  { label: "Careers",   href: "/careers",        desc: "Open roles across engineering and go to market." },
+  /* Hidden by the careers flag, not by hand. The Company dropdown is
+     already behind SHOW_COMPANY above, so this link does not render
+     today either way; this is what stops it coming back the moment
+     SHOW_COMPANY is flipped on while /careers is still a 404. */
+  { label: "Careers",   href: "/careers",        desc: "Open roles across engineering and go to market.", hidden: !CAREERS_ENABLED },
   { label: "Contact",   href: "/contact",        desc: "Talk to our team." },
 ];
 

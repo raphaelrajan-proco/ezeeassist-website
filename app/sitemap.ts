@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { CAREERS_ENABLED } from "@/lib/flags";
 
 const BASE_URL = "https://www.ezeeassist.com";
 
@@ -16,6 +17,10 @@ type Route = {
   priority: number;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   lastModified?: Date;
+  /** Omitted from the generated sitemap when false. The entry stays in the
+      list below so the URL, priority and frequency survive the page being
+      switched off, the same way the nav keeps hidden links in place. */
+  enabled?: boolean;
 };
 
 const routes: Route[] = [
@@ -81,7 +86,10 @@ const routes: Route[] = [
   // ── Tier 3: Company pages ─────────────────────────────────
   { url: "/about",                                          priority: 0.70, changeFrequency: "monthly" },
   { url: "/security",                                       priority: 0.75, changeFrequency: "monthly" },
-  { url: "/careers",                                        priority: 0.65, changeFrequency: "weekly"  },
+  /* Listed only while the page is served. A URL in the sitemap that
+     answers 404 is a contradiction crawlers have to resolve by crawling
+     it, which slows the drop rather than speeding it. */
+  { url: "/careers",                                        priority: 0.65, changeFrequency: "weekly", enabled: CAREERS_ENABLED },
   { url: "/changelog",                                      priority: 0.55, changeFrequency: "weekly"  },
 
   // ── Tier 4: Legal & utility pages ─────────────────────────
@@ -90,10 +98,12 @@ const routes: Route[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(({ url, priority, changeFrequency }) => ({
-    url: `${BASE_URL}${url}`,
-    lastModified: NOW,
-    changeFrequency,
-    priority,
-  }));
+  return routes
+    .filter(({ enabled }) => enabled !== false)
+    .map(({ url, priority, changeFrequency }) => ({
+      url: `${BASE_URL}${url}`,
+      lastModified: NOW,
+      changeFrequency,
+      priority,
+    }));
 }
